@@ -48,10 +48,10 @@ Proyecte7-AMO/
 │   ├── comparacio.csv                    # Taula comparativa de mètriques i estalvis
 │   └── sensibilitat.csv                  # Resultats dels experiments de sensibilitat
 ├── 01_preprocessament.ipynb              # Filtratge, neteja i validació de dades OMIE i Gaia
-├── 02_optimitzacio.py                    # Validació de l'escenari base reutilitzant el motor LP
-├── 03_planificacio_optima.py             # Model LP amb SciPy linprog (HiGHS-DS) i verificació R1-R5
+├── 02_optimitzacio.py                    # Model LP amb SciPy linprog (HiGHS-DS) i verificació R1-R5
+├── 03_comparacio.py                      # Comparació amb la planificació convencional (EDF)
 ├── 04_sensibilitat.py                    # Anàlisi de sensibilitat (capacitat i finestra temporal)
-├── 05_comparacio.py                      # Comparació amb la planificació convencional (EDF)
+├── 05_grafics.py                         # Generació dels gràfics de planificació òptima i comparativa
 ├── requirements.txt                      # Dependències de Python del projecte
 ├── README_dades.md                       # Notes sobre la descàrrega de les dades originals
 └── README.md
@@ -78,14 +78,16 @@ Els fitxers CSV de `dades/processades/` ja estan preparats per executar els scri
 jupyter notebook 01_preprocessament.ipynb
 
 # 2. Resoldre el model LP amb SciPy linprog (HiGHS) i verificar les 5 restriccions (R1-R5)
-python 03_planificacio_optima.py
 python 02_optimitzacio.py
 
-# 3. Executar l'anàlisi de sensibilitat (capacitat i finestres temporals)
+# 3. Comparar la planificació convencional (EDF) amb l'optimitzada (LP)
+python 03_comparacio.py
+
+# 4. Executar l'anàlisi de sensibilitat (capacitat i finestres temporals)
 python 04_sensibilitat.py
 
-# 4. Comparar la planificació convencional (EDF) amb l'optimitzada (LP)
-python 05_comparacio.py
+# 5. Generar els gràfics de càrrega òptima i comparativa a figures/
+python 05_grafics.py
 ```
 
 ---
