@@ -57,7 +57,7 @@ def resoldre_lp(p, C, w, r, d, m, e=E):
     return X, float(res.fun), temps_s
 
 
-def verificar_restriccions(X, w, C, r, d, m, tol=1e-7):
+def verificar_restriccions(X, w, C, r, d, m, nom="Planificació òptima", tol=1e-7):
     n, T = X.shape
 
     # R1: sum_t x_{jt} = w_j
@@ -87,7 +87,7 @@ def verificar_restriccions(X, w, C, r, d, m, tol=1e-7):
         "R5 No-negativitat (x_jt >= 0)": ok_r5,
     }
 
-    print("\nVerificació de les restriccions:")
+    print(f"\nVerificació de les restriccions ({nom}):")
     for nom, ok in comprovacions.items():
         print(f"  {nom}: {'OK' if ok else 'ERROR'}")
 
